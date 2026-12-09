@@ -46,7 +46,7 @@ def main() -> None:
     # Загрузка данных
     users = load_users()
     projects = load_projects()
-    tasks = load_tasks(tasks=[], projects=projects, users=users)
+    tasks = load_tasks(projects=projects, users=users)
 
     while True:
         print("\n=== Менеджер Проектов ===")
