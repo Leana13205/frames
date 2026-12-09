@@ -2,15 +2,31 @@
 from models.user import User
 from models.project import Project
 from models.task import Task
-from services.user_service import add_user, show_all_users, find_user_by_id
-from services.project_service import add_project, show_all_projects, find_project_by_id
-from services.task_service import add_task, show_all_tasks, find_task_by_id
-from storage import load_users, save_users, load_projects, save_projects, load_tasks, save_tasks
+from services.user_service import (
+    add_user,
+    show_all_users,
+    find_user_by_id
+)
+from services.project_service import (
+    add_project,
+    show_all_projects,
+    find_project_by_id
+)
+from services.task_service import add_task, show_all_tasks
+from storage import (
+    load_users,
+    save_users,
+    load_projects,
+    save_projects,
+    load_tasks,
+    save_tasks
+)
 from utils import input_int, input_str, input_choice
 
+
 def create_new_task(
-    tasks: list[Task], 
-    projects: list[Project], 
+    tasks: list[Task],
+    projects: list[Project],
     users: list[User]
 ) -> None:
     """Сценарий создания новой задачи."""
@@ -41,9 +57,9 @@ def create_new_task(
     new_task = add_task(tasks, title, project, user)
     print(f"Задача '{new_task.title}' успешно создана!")
 
+
 def main() -> None:
     """Главная функция приложения."""
-    # Загрузка данных
     users = load_users()
     projects = load_projects()
     tasks = load_tasks(projects=projects, users=users)
@@ -58,7 +74,10 @@ def main() -> None:
         print("6. Создать задачу")
         print("0. Выход")
 
-        choice = input_choice("Выберите действие: ", ["0", "1", "2", "3", "4", "5", "6"])
+        choice = input_choice(
+            "Выберите действие: ",
+            ["0", "1", "2", "3", "4", "5", "6"]
+        )
 
         if choice == "1":
             show_all_projects(projects)
@@ -79,12 +98,12 @@ def main() -> None:
         elif choice == "6":
             create_new_task(tasks, projects, users)
         elif choice == "0":
-            # Сохранение данных перед выходом
             save_users(users)
             save_projects(projects)
             save_tasks(tasks)
             print("Данные сохранены. До свидания!")
             break
+
 
 if __name__ == "__main__":
     main()
