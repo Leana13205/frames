@@ -1,5 +1,6 @@
 # models/project.py
 
+
 class Project:
     """Класс, представляющий проект в системе."""
 

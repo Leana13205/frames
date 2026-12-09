@@ -1,5 +1,5 @@
 # models/user.py
-from typing import Optional
+
 
 class User:
     """Класс, представляющий пользователя (исполнителя) в системе."""
