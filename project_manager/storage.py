@@ -20,10 +20,8 @@ def load_users(filename: str = "users.json") -> List[User]:
     filepath = os.path.join(DATA_DIR, filename)
     if not os.path.exists(filepath):
         return []
-    
     with open(filepath, "r", encoding="utf-8") as f:
         data = json.load(f)
-    
     users = []
     for item in data:
         user = User.from_dict(item)
@@ -36,7 +34,6 @@ def save_users(users: List[User], filename: str = "users.json") -> None:
     _ensure_dir_exists()
     filepath = os.path.join(DATA_DIR, filename)
     data = [user.to_dict() for user in users]
-    
     with open(filepath, "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=4)
 
@@ -46,10 +43,8 @@ def load_projects(filename: str = "projects.json") -> List[Project]:
     filepath = os.path.join(DATA_DIR, filename)
     if not os.path.exists(filepath):
         return []
-    
     with open(filepath, "r", encoding="utf-8") as f:
         data = json.load(f)
-    
     projects = []
     for item in data:
         project = Project.from_dict(item)
@@ -65,7 +60,6 @@ def save_projects(
     _ensure_dir_exists()
     filepath = os.path.join(DATA_DIR, filename)
     data = [project.to_dict() for project in projects]
-    
     with open(filepath, "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=4)
 
@@ -83,14 +77,11 @@ def load_tasks(
         projects = []
     if users is None:
         users = []
-
     filepath = os.path.join(DATA_DIR, filename)
     if not os.path.exists(filepath):
         return []
-    
     with open(filepath, "r", encoding="utf-8") as f:
         data = json.load(f)
-    
     tasks = []
     for item in data:
         task = Task.from_dict(item, projects, users)
@@ -104,6 +95,5 @@ def save_tasks(tasks: List[Task], filename: str = "tasks.json") -> None:
     _ensure_dir_exists()
     filepath = os.path.join(DATA_DIR, filename)
     data = [task.to_dict() for task in tasks]
-    
     with open(filepath, "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=4)

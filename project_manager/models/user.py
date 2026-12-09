@@ -1,13 +1,10 @@
 # models/user.py
-
-
 class User:
     """Класс, представляющий пользователя (исполнителя) в системе."""
 
     def __init__(self, user_id: int, name: str, email: str):
         """
         Инициализирует объект User.
-        
         Args:
             user_id: Уникальный идентификатор пользователя.
             name: Имя пользователя.
@@ -33,10 +30,8 @@ class User:
     def from_dict(cls, data: dict) -> "User":
         """
         Создает объект User из словаря (при загрузке из JSON).
-        
         Args:
             data: Словарь с данными пользователя.
-            
         Returns:
             Объект класса User.
         """

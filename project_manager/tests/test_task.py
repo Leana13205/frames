@@ -9,7 +9,6 @@ def test_task_creation():
     user = User(1, "Иван", "ivan@test.com")
     project = Project(1, "Проект А")
     task = Task(1, "Задача 1", project, user)
-    
     assert task.id == 1
     assert task.title == "Задача 1"
     assert task.project is project
@@ -22,10 +21,8 @@ def test_task_change_status():
     user = User(1, "Иван", "ivan@test.com")
     project = Project(1, "Проект А")
     task = Task(1, "Задача 1", project, user)
-    
     assert task.change_status("in_progress") is True
     assert task.status == "in_progress"
-    
     assert task.change_status("invalid") is False
 
 
@@ -35,6 +32,5 @@ def test_task_reassign():
     user2 = User(2, "Петр", "petr@test.com")
     project = Project(1, "Проект А")
     task = Task(1, "Задача 1", project, user1)
-    
     task.reassign(user2)
     assert task.assignee is user2

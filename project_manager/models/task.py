@@ -18,7 +18,6 @@ class Task:
     ):
         """
         Инициализирует объект Task.
-        
         Args:
             task_id: Уникальный идентификатор задачи.
             title: Заголовок задачи.
@@ -36,13 +35,11 @@ class Task:
     def change_status(self, new_status: str) -> bool:
         """
         Изменяет статус задачи.
-        
         Args:
-            new_status: Новый статус (todo, in_progress, done).
-            
+        new_status: Новый статус (todo, in_progress, done).
         Returns:
             True, если статус изменен успешно, иначе False.
-        """
+            """
         valid_statuses = ["todo", "in_progress", "done"]
         if new_status in valid_statuses:
             self.status = new_status
@@ -60,7 +57,7 @@ class Task:
             "in_progress": "В работе",
             "done": "Готово"
         }.get(self.status, self.status)
-        
+
         return (
             f"[{self.id}] {self.title}\n"
             f"  Проект: {self.project.title}\n"

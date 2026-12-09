@@ -7,7 +7,6 @@ class Project:
     def __init__(self, project_id: int, title: str, description: str = ""):
         """
         Инициализирует объект Project.
-        
         Args:
             project_id: Уникальный идентификатор проекта.
             title: Название проекта.
@@ -33,10 +32,8 @@ class Project:
     def from_dict(cls, data: dict) -> "Project":
         """
         Создает объект Project из словаря (при загрузке из JSON).
-        
         Args:
             data: Словарь с данными проекта.
-            
         Returns:
             Объект класса Project.
         """

@@ -1,4 +1,3 @@
-# main.py
 from models.user import User
 from models.project import Project
 from models.task import Task
@@ -40,7 +39,6 @@ def create_new_task(
     show_all_projects(projects)
     project_id = input_int("Введите ID проекта для задачи: ")
     project = find_project_by_id(projects, project_id)
-    
     if not project:
         print("Проект с таким ID не найден.")
         return
@@ -48,7 +46,7 @@ def create_new_task(
     show_all_users(users)
     user_id = input_int("Введите ID исполнителя: ")
     user = find_user_by_id(users, user_id)
-    
+
     if not user:
         print("Пользователь с таким ID не найден.")
         return

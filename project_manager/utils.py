@@ -1,5 +1,4 @@
 # utils.py
-from typing import Optional
 
 
 def input_int(prompt: str) -> int:
