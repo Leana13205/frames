@@ -3,6 +3,7 @@ from models.user import User
 from models.project import Project
 from models.task import Task
 
+
 def test_task_creation():
     """Проверка создания задачи и связей."""
     user = User(1, "Иван", "ivan@test.com")
@@ -11,9 +12,10 @@ def test_task_creation():
     
     assert task.id == 1
     assert task.title == "Задача 1"
-    assert task.project is project  # Проверка ссылки на объект
-    assert task.assignee is user    # Проверка ссылки на объект
+    assert task.project is project
+    assert task.assignee is user
     assert task.status == "todo"
+
 
 def test_task_change_status():
     """Проверка смены статуса."""
@@ -24,7 +26,8 @@ def test_task_change_status():
     assert task.change_status("in_progress") is True
     assert task.status == "in_progress"
     
-    assert task.change_status("invalid") is False  # Неверный статус
+    assert task.change_status("invalid") is False
+
 
 def test_task_reassign():
     """Проверка переназначения задачи."""
